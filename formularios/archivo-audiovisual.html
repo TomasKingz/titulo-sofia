@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Archivo audiovisual</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap');
+
+  #av-root{
+    --pink:        rgb(252, 93, 173);
+    --pink-soft:   rgba(252, 93, 173, 0.45);
+    --pink-faint:  rgba(252, 93, 173, 0.20);
+    --pink-ghost:  rgba(252, 93, 173, 0.08);
+    --pale:        #f4dcea;
+    --gray:        #b7b1b5;
+    --error:       #ff6b8b;
+    --bg:          #000000;
+    --maxw:        620px;
+  }
+
+  #av-root,
+  #av-root *,
+  #av-root *::before,
+  #av-root *::after{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+  }
+
+  html,
+  body{
+    margin:0;
+    padding:0;
+    background:#000;
+  }
+
+  #av-root{
+    width:117.65%;
+    min-height:auto;
+    background:#000;
+    color:var(--pale);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow:visible;
+
+    transform:scale(0.80);
+    transform-origin:top center;
+    margin-left:-8.824%;
+  }
+
+  #av-root,
+  #av-root *,
+  #av-root input,
+  #av-root textarea,
+  #av-root button,
+  #av-root video {
+    font-family:'Space Grotesk', sans-serif !important;
+    font-weight:300 !important;
+    font-size:12px !important;
+    line-height:16px !important;
+  }
+
+  #av-root .av-wrap{
+    width:100%;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:24px 28px;
+    background:#000;
+  }
+
+  #av-root .av-head{
+    text-align:center;
+    margin-bottom:26px;
+  }
+
+  #av-root .av-spark{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:46px !important;
+    height:58px !important;
+    min-width:46px !important;
+    min-height:58px !important;
+    max-width:46px !important;
+    max-height:58px !important;
+    margin:0 auto 22px;
+    animation:av-pulse 3.4s ease-in-out infinite;
+    overflow:visible !important;
+    line-height:0 !important;
+  }
+
+  #av-root .av-spark svg{
+    display:block !important;
+    width:46px !important;
+    height:58px !important;
+    min-width:46px !important;
+    min-height:58px !important;
+    max-width:46px !important;
+    max-height:58px !important;
+    overflow:visible !important;
+  }
+
+  @keyframes av-pulse{
+    0%,100%{ opacity:.55; transform:translateY(0); }
+    50%{ opacity:1; transform:translateY(-2px); }
+  }
+
+  #av-root .av-eyebrow{
+    color:var(--pink);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+
+  #av-root .av-sub{
+    color:var(--gray);
+    max-width:42ch;
+    margin:0 auto;
+  }
+
+  #av-root .av-field{
+    margin-bottom:18px;
+  }
+
+  #av-root .av-label{
+    display:block;
+    color:var(--pink);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    margin-bottom:9px;
+  }
+
+  #av-root .av-opt{
+    color:var(--pink-soft);
+    letter-spacing:.12em;
+  }
+
+  #av-root .av-input{
+    width:100%;
+    background:var(--pink-ghost);
+    color:var(--pale);
+    border:1px solid var(--pink-faint);
+    border-radius:0;
+    padding:14px 15px;
+    transition:border-color .18s ease, background .18s ease;
+  }
+
+  #av-root .av-input::placeholder{
+    color:var(--gray);
+    opacity:.65;
+  }
+
+  #av-root .av-input:focus{
+    outline:none;
+    border-color:var(--pink);
+    background:var(--pink-faint);
+  }
+
+  #av-root .av-field.is-error .av-input,
+  #av-root .av-field.is-error .av-drop{
+    border-color:var(--error);
+  }
+
+  /* --- área cuadrada de archivos: mismo alto que el campo de nombre (46px) --- */
+
+  #av-root .av-file-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  #av-root .av-drop{
+    position:relative;
+    width:46px;
+    height:46px;
+    flex:0 0 auto;
+    background:var(--pink-ghost);
+    border:1px solid var(--pink-faint);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    user-select:none;
+    transition:border-color .18s ease, background .18s ease;
+  }
+
+  #av-root .av-drop:hover{
+    border-color:var(--pink);
+    background:var(--pink-faint);
+  }
+
+  #av-root .av-drop:focus-visible{
+    outline:2px solid var(--pink);
+    outline-offset:3px;
+  }
+
+  #av-root .av-drop-icon{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+  }
+
+  #av-root .av-drop-icon svg{
+    display:block !important;
+    width:16px !important;
+    height:16px !important;
+  }
+
+  #av-root .av-drop-text{
+    color:var(--gray);
+    flex:1 1 auto;
+    min-width:140px;
+  }
+
+  #av-root .av-file-input{
+    position:absolute;
+    opacity:0;
+    width:0;
+    height:0;
+    pointer-events:none;
+  }
+
+  /* --- grilla de previsualizaciones ---
+     Miniaturas de tamaño fijo (90x90px) y una sola fila visible: así la
+     altura total de la página no cambia sin importar cuántos archivos se
+     seleccionen, y el widget en Readymag puede usar un alto fijo. Desde la
+     segunda fila en adelante aparece scroll interno solo en la grilla. */
+
+  #av-root .av-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, 90px);
+    gap:12px;
+    margin-top:16px;
+    min-height:90px;
+    max-height:90px;
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    scrollbar-width:thin;
+    scrollbar-color:var(--pink-soft) transparent;
+  }
+
+  #av-root .av-grid::-webkit-scrollbar{
+    width:8px;
+  }
+
+  #av-root .av-grid::-webkit-scrollbar-track{
+    background:transparent;
+  }
+
+  #av-root .av-grid::-webkit-scrollbar-thumb{
+    background:var(--pink-soft);
+    border-radius:0;
+  }
+
+  #av-root .av-grid::-webkit-scrollbar-thumb:hover{
+    background:var(--pink);
+  }
+
+  #av-root .av-thumb{
+    position:relative;
+    width:90px;
+    aspect-ratio:1/1;
+    overflow:visible;
+    background:#000;
+    border:1px solid var(--pink-faint);
+  }
+
+  #av-root .av-thumb.is-error{
+    border-color:var(--error);
+  }
+
+  #av-root .av-thumb-media{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:#000;
+  }
+
+  @media (hover:hover) and (pointer:fine){
+    #av-root .av-thumb-media{
+      transition:transform .18s ease;
+    }
+    #av-root .av-thumb:hover .av-thumb-media{
+      transform:scale(1.18);
+      position:relative;
+      z-index:5;
+    }
+  }
+
+  #av-root .av-thumb-remove{
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:20px;
+    height:20px;
+    display:grid;
+    place-items:center;
+    background:rgba(0,0,0,.6);
+    color:var(--pink);
+    border:1px solid var(--pink-soft);
+    border-radius:0;
+    cursor:pointer;
+    z-index:6;
+    transition:border-color .18s ease, background .18s ease, color .18s ease;
+  }
+
+  #av-root .av-thumb-remove:hover{
+    border-color:var(--pink);
+    background:rgba(0,0,0,.8);
+  }
+
+  #av-root .av-thumb-remove:focus-visible{
+    outline:2px solid var(--pink);
+    outline-offset:2px;
+  }
+
+  #av-root .av-thumb-remove:disabled{
+    opacity:.55;
+    cursor:default;
+  }
+
+  #av-root .av-thumb-remove:disabled:hover{
+    border-color:var(--pink-soft);
+    background:rgba(0,0,0,.6);
+  }
+
+  /* --- consentimiento --- */
+
+  #av-root .av-consent{
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+    cursor:pointer;
+    user-select:none;
+  }
+
+  #av-root .av-consent input{
+    position:absolute;
+    opacity:0;
+    width:0;
+    height:0;
+  }
+
+  #av-root .av-box{
+    flex:0 0 auto;
+    width:20px;
+    height:20px;
+    margin-top:1px;
+    border:1px solid var(--pink-soft);
+    display:grid;
+    place-items:center;
+    transition:border-color .18s ease, background .18s ease;
+  }
+
+  #av-root .av-box svg{
+    width:12px;
+    height:12px;
+    opacity:0;
+    transform:scale(.6);
+    transition:.18s ease;
+  }
+
+  #av-root .av-consent input:checked ~ .av-box{
+    border-color:var(--pink);
+    background:var(--pink-ghost);
+  }
+
+  #av-root .av-consent input:checked ~ .av-box svg{
+    opacity:1;
+    transform:scale(1);
+  }
+
+  #av-root .av-consent input:focus-visible ~ .av-box{
+    outline:2px solid var(--pink);
+    outline-offset:2px;
+  }
+
+  #av-root .av-consent-text{
+    color:var(--gray);
+  }
+
+  #av-root .av-field.is-error .av-box{
+    border-color:var(--error);
+  }
+
+  #av-root .av-msg{
+    min-height:18px;
+    color:var(--error);
+    letter-spacing:.02em;
+    margin:6px 0 18px;
+    opacity:0;
+    transition:opacity .2s ease;
+  }
+
+  #av-root .av-msg.show{
+    opacity:1;
+  }
+
+  #av-root .av-btn{
+    width:100%;
+    background:transparent;
+    color:var(--pink);
+    border:1px solid var(--pink);
+    border-radius:0;
+    padding:14px 18px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease, opacity .18s ease;
+  }
+
+  #av-root .av-btn:hover{
+    background:var(--pink);
+    color:#000;
+  }
+
+  #av-root .av-btn:focus-visible{
+    outline:2px solid var(--pink);
+    outline-offset:3px;
+  }
+
+  #av-root .av-btn:disabled{
+    cursor:default;
+    opacity:.55;
+  }
+
+  #av-root .av-btn:disabled:hover{
+    background:transparent;
+    color:var(--pink);
+  }
+
+  #av-root .av-btn.is-sending{
+    color:var(--pink);
+  }
+
+  #av-root .av-dots::after{
+    content:'';
+    animation:av-dots 1.1s steps(4,end) infinite;
+  }
+
+  @keyframes av-dots{
+    0%{ content:''; }
+    25%{ content:'.'; }
+    50%{ content:'..'; }
+    75%{ content:'...'; }
+    100%{ content:''; }
+  }
+
+  #av-root .av-done{
+    display:none;
+    text-align:center;
+    padding:clamp(8px,3vw,20px) 0;
+    animation:av-fade .4s ease;
+  }
+
+  @keyframes av-fade{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:none; }
+  }
+
+  #av-root .av-done h3{
+    color:var(--pink);
+    margin:18px 0 10px;
+    letter-spacing:.01em;
+  }
+
+  #av-root .av-done p{
+    color:var(--gray);
+    max-width:34ch;
+    margin:0 auto 24px;
+  }
+
+  #av-root .av-again{
+    background:none;
+    border:none;
+    color:var(--pink-soft);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border-bottom:1px solid var(--pink-faint);
+    padding-bottom:3px;
+    transition:color .18s ease, border-color .18s ease;
+  }
+
+  #av-root .av-again:hover{
+    color:var(--pink);
+    border-color:var(--pink);
+  }
+
+  #av-root .is-hidden{
+    display:none !important;
+  }
+</style>
+</head>
+
+<body>
+  <div id="av-root">
+    <div class="av-wrap">
+
+      <header class="av-head">
+        <span class="av-spark" id="av-spark" aria-hidden="true"></span>
+        <p class="av-eyebrow">Archivo audiovisual</p>
+        <p class="av-sub">Comparte fotos o videos para el archivo del proyecto. Puedes hacerlo de forma anónima.</p>
+      </header>
+
+      <form id="av-form" novalidate>
+        <div class="av-field" id="f-name">
+          <label class="av-label" for="av-name">Nombre o seudónimo <span class="av-opt">(opcional)</span></label>
+          <input class="av-input" type="text" id="av-name" name="nombre"
+                 autocomplete="off" maxlength="80" placeholder="Nombre o seudónimo" />
+        </div>
+
+        <div class="av-field" id="f-files">
+          <label class="av-label" for="av-file">Fotos o videos</label>
+          <div class="av-file-row">
+            <div class="av-drop" id="av-drop" tabindex="0" role="button" aria-label="Seleccionar fotos o videos">
+              <input class="av-file-input" type="file" id="av-file" name="archivos"
+                     accept="image/*,video/*" multiple tabindex="-1" />
+              <span class="av-drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 2v12M2 8h12" stroke="rgb(252,93,173)" stroke-width="2" stroke-linecap="square"/>
+                </svg>
+              </span>
+            </div>
+            <span class="av-drop-text" id="av-drop-text">Haz click aquí para seleccionar fotos o videos</span>
+          </div>
+          <div class="av-grid" id="av-grid"></div>
+        </div>
+
+        <div class="av-field" id="f-consent">
+          <label class="av-consent">
+            <input type="checkbox" id="av-consent" name="consentimiento" />
+            <span class="av-box" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="rgb(252,93,173)" stroke-width="2"
+                      stroke-linecap="square" stroke-linejoin="miter"/>
+              </svg>
+            </span>
+            <span class="av-consent-text">Acepto que este archivo audiovisual pueda ser utilizado de forma anónima en el proyecto.</span>
+          </label>
+        </div>
+
+        <p class="av-msg" id="av-msg" role="alert" aria-live="assertive"></p>
+
+        <button class="av-btn" type="submit" id="av-btn">
+          <span id="av-btn-label">Enviar archivo</span>
+        </button>
+      </form>
+
+      <div class="av-done" id="av-done" aria-live="polite">
+        <span class="av-spark" aria-hidden="true" id="av-spark2"></span>
+        <h3>Archivos enviados</h3>
+        <p>Tus archivos fueron enviados correctamente. Gracias por contribuir al archivo del proyecto.</p>
+        <button class="av-again" type="button" id="av-again">Enviar otro aporte</button>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Configuración pública de Cloudinary (unsigned upload).
+  // Nunca agregar aquí api_secret, api_key privada, firmas ni tokens.
+  const CLOUDINARY_CLOUD_NAME = "ldheqwsu";
+  const CLOUDINARY_UPLOAD_PRESET = "titulo_sofia_archivo";
+  const CLOUDINARY_UPLOAD_URL = "https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/auto/upload";
+
+  // Configuración pública de Formspree (solo recibe metadatos y enlaces,
+  // nunca los archivos binarios).
+  const FORM_ENDPOINT = "https://formspree.io/f/xbdvnwyk";
+
+  function isCloudinaryConfigured(){
+    return CLOUDINARY_CLOUD_NAME !== "TU_CLOUD_NAME" &&
+           CLOUDINARY_UPLOAD_PRESET !== "TU_UNSIGNED_UPLOAD_PRESET";
+  }
+
+  function isFormspreeConfigured(){
+    return FORM_ENDPOINT !== "TU_ENDPOINT_DE_FORMSPREE";
+  }
+
+  function isFileTooLargeError(message){
+    return typeof message === "string" && message.toLowerCase().indexOf("too large") !== -1;
+  }
+
+  const SPARK = [
+    ".......#.......",
+    ".......#.......",
+    ".......#.......",
+    "......##.....#.",
+    ".......#.......",
+    ".......##......",
+    ".......#.......",
+    "......###......",
+    "...#########...",
+    "###############",
+    "....#######....",
+    "......###......",
+    ".......#.......",
+    ".......#.......",
+    ".......##......",
+    ".#.....#.......",
+    "......##.......",
+    ".......#.......",
+    ".......#......."
+  ];
+
+  function buildSpark(){
+    const rows = SPARK.length;
+    const cols = Math.max.apply(null, SPARK.map(function(row){ return row.length; }));
+    const u = 4;
+    const w = cols * u;
+    const h = rows * u;
+    let rects = "";
+
+    for(let y = 0; y < rows; y++){
+      const row = SPARK[y].padEnd(cols, ".");
+      for(let x = 0; x < cols; x++){
+        if(row[x] === "#"){
+          rects += '<rect x="'+(x*u)+'" y="'+(y*u)+'" width="'+u+'" height="'+u+'" fill="rgb(252,93,173)"></rect>';
+        }
+      }
+    }
+
+    return '<svg width="46" height="58" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:46px;height:58px;overflow:visible;">'+rects+'</svg>';
+  }
+
+  const sparkSVG = buildSpark();
+  document.getElementById("av-spark").innerHTML  = sparkSVG;
+  document.getElementById("av-spark2").innerHTML = sparkSVG;
+
+  const form      = document.getElementById("av-form");
+  const fFiles    = document.getElementById("f-files");
+  const fConsent  = document.getElementById("f-consent");
+  const name      = document.getElementById("av-name");
+  const drop      = document.getElementById("av-drop");
+  const fileInput = document.getElementById("av-file");
+  const dropText  = document.getElementById("av-drop-text");
+  const grid      = document.getElementById("av-grid");
+  const consent   = document.getElementById("av-consent");
+  const msg       = document.getElementById("av-msg");
+  const btn       = document.getElementById("av-btn");
+  const btnLabel  = document.getElementById("av-btn-label");
+  const done      = document.getElementById("av-done");
+  const again     = document.getElementById("av-again");
+
+  // Estado local de archivos seleccionados: { id, file, url, kind }
+  // No se sube ni se envía a ningún servicio en esta etapa.
+  let selected = [];
+  let nextId = 1;
+  let metadataStatus = "pending";
+
+  drop.addEventListener("click", function(){
+    fileInput.click();
+  });
+
+  drop.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  fileInput.addEventListener("change", function(){
+    addFiles(fileInput.files);
+    fileInput.value = "";
+  });
+
+  function addFiles(fileList){
+    Array.from(fileList).forEach(function(file){
+      let kind = null;
+      if(file.type.indexOf("image/") === 0) kind = "image";
+      else if(file.type.indexOf("video/") === 0) kind = "video";
+      if(!kind) return;
+
+      selected.push({
+        id: nextId++,
+        file: file,
+        url: URL.createObjectURL(file),
+        kind: kind,
+        uploadStatus: "pending",
+        uploadResult: null,
+        uploadError: null
+      });
+    });
+    renderGrid();
+    clearError();
+  }
+
+  function removeFile(id){
+    const idx = selected.findIndex(function(item){ return item.id === id; });
+    if(idx === -1) return;
+    const item = selected[idx];
+    if(item.uploadStatus === "uploading" || item.uploadStatus === "uploaded") return;
+    URL.revokeObjectURL(item.url);
+    selected.splice(idx, 1);
+    renderGrid();
+  }
+
+  async function uploadToCloudinary(item){
+    const formData = new FormData();
+    formData.append("file", item.file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const res = await fetch(CLOUDINARY_UPLOAD_URL, {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    if(!res.ok){
+      const message = (data && data.error && data.error.message) || "Cloudinary rechazó la subida.";
+      throw new Error(message);
+    }
+
+    return {
+      secure_url: data.secure_url,
+      public_id: data.public_id,
+      resource_type: data.resource_type,
+      format: data.format,
+      bytes: data.bytes,
+      original_filename: data.original_filename
+    };
+  }
+
+  async function sendMetadataToFormspree(){
+    const formData = new FormData();
+    formData.append("nombre_o_seudonimo", name.value.trim() || "Anónimo");
+    formData.append("consentimiento", "Aceptado");
+    formData.append("cantidad_archivos", String(selected.length));
+
+    selected.forEach(function(item, index){
+      if(!item.uploadResult) return;
+      const n = index + 1;
+      formData.append("archivo_" + n + "_url", item.uploadResult.secure_url);
+      formData.append("archivo_" + n + "_tipo", item.uploadResult.resource_type);
+      formData.append("archivo_" + n + "_formato", item.uploadResult.format || "");
+    });
+
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      body: formData,
+      headers: { Accept: "application/json" }
+    });
+
+    if(!res.ok){
+      let errorData = null;
+      try{ errorData = await res.json(); }catch(_){}
+      console.error("Error enviando datos a Formspree:", errorData || res.status);
+      throw new Error("formspree");
+    }
+  }
+
+  async function sendMetadataAndFinish(){
+    if(!isFormspreeConfigured()){
+      console.error("Formspree no está configurado: reemplaza FORM_ENDPOINT.");
+      showError("La configuración de envío todavía no está lista. Avisa al equipo técnico.");
+      setSending(false, "Reintentar envío");
+      return;
+    }
+
+    metadataStatus = "sending";
+    setSending(true, "Enviando datos");
+
+    try{
+      await sendMetadataToFormspree();
+      metadataStatus = "sent";
+      onLocalDone();
+    }catch(err){
+      metadataStatus = "error";
+      setSending(false, "Reintentar envío");
+      showError("Los archivos fueron subidos, pero no pudimos completar el envío de los datos. Inténtalo nuevamente.");
+    }
+  }
+
+  function createThumb(item){
+    const thumb = document.createElement("div");
+    thumb.className = "av-thumb";
+    if(item.uploadStatus === "error"){
+      thumb.classList.add("is-error");
+    }
+
+    let media;
+    if(item.kind === "video"){
+      media = document.createElement("video");
+      media.src = item.url;
+      media.muted = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+      media.controls = true;
+    }else{
+      media = document.createElement("img");
+      media.src = item.url;
+      media.alt = "";
+    }
+    media.className = "av-thumb-media";
+    thumb.appendChild(media);
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "av-thumb-remove";
+    removeBtn.setAttribute("aria-label", "Quitar archivo");
+    removeBtn.textContent = "×";
+
+    if(item.uploadStatus === "uploading" || item.uploadStatus === "uploaded"){
+      removeBtn.disabled = true;
+    }
+
+    removeBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      removeFile(item.id);
+    });
+    thumb.appendChild(removeBtn);
+
+    return thumb;
+  }
+
+  function renderGrid(){
+    grid.innerHTML = "";
+    selected.forEach(function(item){
+      grid.appendChild(createThumb(item));
+    });
+
+    if(selected.length === 0){
+      dropText.textContent = "Haz click para seleccionar fotos o videos";
+    }else if(selected.length === 1){
+      dropText.textContent = "1 archivo seleccionado — click para agregar más";
+    }else{
+      dropText.textContent = selected.length + " archivos seleccionados — click para agregar más";
+    }
+  }
+
+  function revokeAll(){
+    selected.forEach(function(item){
+      URL.revokeObjectURL(item.url);
+    });
+    selected = [];
+  }
+
+  consent.addEventListener("change", clearError);
+
+  function showError(text){
+    msg.textContent = text;
+    msg.classList.add("show");
+  }
+
+  function clearError(){
+    msg.classList.remove("show");
+    fFiles.classList.remove("is-error");
+    fConsent.classList.remove("is-error");
+  }
+
+  function setSending(on, labelText){
+    if(on){
+      btn.disabled = true;
+      btn.classList.add("is-sending");
+      btnLabel.innerHTML = (labelText || "Subiendo") + '<span class="av-dots"></span>';
+    }else{
+      btn.disabled = false;
+      btn.classList.remove("is-sending");
+      btnLabel.textContent = labelText || "Enviar archivo";
+    }
+  }
+
+  function validate(){
+    clearError();
+
+    if(selected.length === 0){
+      fFiles.classList.add("is-error");
+      showError("Selecciona al menos una foto o video antes de continuar.");
+      return false;
+    }
+
+    if(!consent.checked){
+      fConsent.classList.add("is-error");
+      showError("Necesitamos tu consentimiento para continuar.");
+      return false;
+    }
+
+    return true;
+  }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    if(btn.disabled) return;
+    if(!validate()) return;
+
+    if(!isCloudinaryConfigured()){
+      console.error("Cloudinary no está configurado: reemplaza CLOUDINARY_CLOUD_NAME y CLOUDINARY_UPLOAD_PRESET.");
+      showError("La configuración de subida todavía no está lista. Avisa al equipo técnico.");
+      return;
+    }
+
+    clearError();
+    setSending(true, "Subiendo");
+
+    // Subida secuencial: se sube un archivo a la vez para simplificar el
+    // manejo de errores y no saturar la conexión con videos pesados.
+    const toUpload = selected.filter(function(item){
+      return item.uploadStatus === "pending" || item.uploadStatus === "error";
+    });
+
+    for(const item of toUpload){
+      item.uploadStatus = "uploading";
+      item.uploadError = null;
+      renderGrid();
+
+      try{
+        const result = await uploadToCloudinary(item);
+        item.uploadStatus = "uploaded";
+        item.uploadResult = result;
+        renderGrid();
+      }catch(err){
+        console.error("Error subiendo archivo a Cloudinary:", err);
+
+        let userMessage = "Ocurrió un problema al subir uno de los archivos. Puedes reintentar sin perder lo que ya se subió.";
+        if(isFileTooLargeError(err.message)){
+          userMessage = item.kind === "video"
+            ? "El video es muy pesado, intenta con uno más pequeño."
+            : "La foto es muy pesada, intenta con una más pequeña.";
+        }
+
+        item.uploadStatus = "error";
+        item.uploadError = userMessage;
+        renderGrid();
+        setSending(false, "Reintentar subida");
+        showError(userMessage);
+        return;
+      }
+    }
+
+    const allUploaded = selected.every(function(item){ return item.uploadStatus === "uploaded"; });
+    if(allUploaded){
+      await sendMetadataAndFinish();
+    }else{
+      setSending(false, "Reintentar subida");
+    }
+  });
+
+  function onLocalDone(){
+    form.classList.add("is-hidden");
+    done.style.display = "block";
+    try {
+      done.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch(_){}
+  }
+
+  again.addEventListener("click", function(){
+    revokeAll();
+    renderGrid();
+    form.reset();
+    clearError();
+    metadataStatus = "pending";
+    setSending(false);
+    done.style.display = "none";
+    form.classList.remove("is-hidden");
+  });
+
+})();
+</script>
+</body>
+</html>
